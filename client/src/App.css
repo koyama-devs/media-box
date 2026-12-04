@@ -245,6 +245,127 @@ html[data-site-theme='natsu'] .vinyl-stage {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 107, 74, 0.12);
 }
 
+/* Autumn theme — 紅葉・月見 app chrome (pairs with AkiAtmosphere photography) */
+html[data-site-theme='aki'] .app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-site-theme='aki'] .app-shell--gate {
+  background:
+    radial-gradient(900px 420px at 50% -8%, rgba(220, 80, 60, 0.12), transparent 68%),
+    radial-gradient(640px 360px at 100% 100%, rgba(234, 179, 8, 0.08), transparent 60%);
+}
+
+html[data-site-theme='aki'] .login-card,
+html[data-site-theme='aki'] .upload-card,
+html[data-site-theme='aki'] .player-card,
+html[data-site-theme='aki'] .list-card,
+html[data-site-theme='aki'] .media-card,
+html[data-site-theme='aki'] .today-shelf,
+html[data-site-theme='aki'] .album-panel,
+html[data-site-theme='aki'] .confirm-card {
+  border-color: rgba(234, 179, 8, 0.18);
+  background:
+    radial-gradient(520px 240px at 0% 0%, rgba(196, 30, 58, 0.07), transparent 55%),
+    linear-gradient(165deg, rgba(28, 22, 32, 0.92) 0%, rgba(14, 10, 12, 0.96) 100%);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(234, 179, 8, 0.06);
+}
+
+html[data-site-theme='aki'] .login-card {
+  border-color: rgba(234, 179, 8, 0.24);
+  background:
+    radial-gradient(520px 240px at 50% -10%, rgba(196, 30, 58, 0.1), transparent 70%),
+    radial-gradient(360px 200px at 100% 100%, rgba(234, 179, 8, 0.06), transparent 65%),
+    linear-gradient(165deg, rgba(26, 20, 28, 0.94) 0%, rgba(12, 8, 10, 0.97) 100%);
+}
+
+html[data-site-theme='aki'] .login-card::before {
+  background: linear-gradient(90deg, transparent, #c41e3a, #eab308, transparent);
+}
+
+html[data-site-theme='aki'] .login-kicker {
+  color: #f5d0a8;
+}
+
+html[data-site-theme='aki'] .login-hero-petal {
+  background: #c41e3a;
+}
+
+html[data-site-theme='aki'] .login-hero-petal.is-2 {
+  background: #eab308;
+}
+
+html[data-site-theme='aki'] .topbar {
+  border-bottom-color: rgba(234, 179, 8, 0.2);
+}
+
+html[data-site-theme='aki'] .login-form button,
+html[data-site-theme='aki'] .topbar .icon-btn.is-primary,
+html[data-site-theme='aki'] button.primary,
+html[data-site-theme='aki'] .btn-primary,
+html[data-site-theme='aki'] .upload-actions button[type='submit'],
+html[data-site-theme='aki'] .media-action.is-primary {
+  background: linear-gradient(135deg, #b91c1c, #eab308);
+  border-color: transparent;
+  color: #1a1020;
+  box-shadow: 0 10px 24px rgba(196, 30, 58, 0.28);
+}
+
+html[data-site-theme='aki'] a {
+  color: #f5d0a8;
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .app-shell,
+html[data-site-theme='aki'][data-aki-phase='day'] .app-shell--gate {
+  background: transparent;
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .login-card,
+html[data-site-theme='aki'][data-aki-phase='day'] .upload-card,
+html[data-site-theme='aki'][data-aki-phase='day'] .player-card,
+html[data-site-theme='aki'][data-aki-phase='day'] .list-card,
+html[data-site-theme='aki'][data-aki-phase='day'] .media-card,
+html[data-site-theme='aki'][data-aki-phase='day'] .today-shelf,
+html[data-site-theme='aki'][data-aki-phase='day'] .album-panel,
+html[data-site-theme='aki'][data-aki-phase='day'] .confirm-card {
+  background:
+    radial-gradient(520px 240px at 0% 0%, rgba(196, 30, 58, 0.08), transparent 55%),
+    linear-gradient(165deg, rgba(28, 22, 32, 0.48) 0%, rgba(14, 10, 12, 0.55) 100%);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(234, 179, 8, 0.12);
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .login-card {
+  background:
+    radial-gradient(520px 240px at 50% -10%, rgba(196, 30, 58, 0.1), transparent 70%),
+    radial-gradient(360px 200px at 100% 100%, rgba(234, 179, 8, 0.06), transparent 65%),
+    linear-gradient(165deg, rgba(26, 20, 28, 0.5) 0%, rgba(12, 8, 10, 0.58) 100%);
+  backdrop-filter: blur(16px) saturate(1.12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.12);
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .login-kicker {
+  color: #f5d0a8;
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] a {
+  color: #f5d0a8;
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .daily-kotoba {
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(198, 163, 106, 0.1), transparent 45%),
+    linear-gradient(145deg, rgba(22, 18, 28, 0.48), rgba(12, 14, 22, 0.52));
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+}
+
 .login-kicker {
   margin: 0 0 6px;
   font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;

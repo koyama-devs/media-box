@@ -1,132 +1,197 @@
 import { useId } from 'react'
 import './aki-moon.css'
+import {
+    GINKGO_OUTLINE,
+    GINKGO_STEM,
+    GINKGO_VEINS,
+    MOMIJI_OUTLINE,
+    MOMIJI_STEM,
+    MOMIJI_VEINS,
+} from './akiLeafShapes.js'
 
-/** Momiji + ichō SVG for autumn theme (site + chat). */
+/** Momiji + ichō — Nihonga-inspired watercolor SVG (botanical proportions). */
 
-const TONES = {
-  crimson: { light: '#ef4444', mid: '#b91c1c', dark: '#7f1d1d' },
-  scarlet: { light: '#fb923c', mid: '#ea580c', dark: '#9a3412' },
-  gold: { light: '#fde047', mid: '#eab308', dark: '#a16207' },
-  amber: { light: '#fcd34d', mid: '#f59e0b', dark: '#b45309' },
+const PALETTE = {
+  crimson: {
+    stops: ['#ffb4a8', '#ff6b57', '#dc2626', '#b91c1c', '#991b1b', '#7f1d1d'],
+    vein: '#6b1010',
+    edge: '#5c0f18',
+    highlight: '#fde68a',
+  },
+  scarlet: {
+    stops: ['#fdba74', '#fb923c', '#ea580c', '#c2410c', '#9a3412', '#7c2d12'],
+    vein: '#7c2d12',
+    edge: '#6b250f',
+    highlight: '#fef3c7',
+  },
+  vermillion: {
+    stops: ['#ffa89a', '#e85d4a', '#c0392b', '#a93226', '#922b21', '#641e16'],
+    vein: '#5c1810',
+    edge: '#4a1410',
+    highlight: '#fcd34d',
+  },
+  gold: {
+    stops: ['#fef9c3', '#fde047', '#facc15', '#eab308', '#ca8a04', '#a16207'],
+    vein: '#854d0e',
+    edge: '#713f12',
+    highlight: '#fffbeb',
+  },
+  amber: {
+    stops: ['#fef3c7', '#fcd34d', '#fbbf24', '#f59e0b', '#d97706', '#b45309'],
+    vein: '#92400e',
+    edge: '#78350f',
+    highlight: '#fff7ed',
+  },
 }
 
-/** Japanese maple (momiji) — palmate lobes with serrated silhouette. */
-function MomijiShape({ tone, gid }) {
-  const c = TONES[tone] || TONES.crimson
+function WatercolorFill({ id, palette }) {
+  const s = palette.stops
   return (
     <>
-      <defs>
-        <linearGradient id={gid} x1="35%" y1="0%" x2="65%" y2="100%">
-          <stop offset="0%" stopColor={c.light} />
-          <stop offset="50%" stopColor={c.mid} />
-          <stop offset="100%" stopColor={c.dark} />
-        </linearGradient>
-      </defs>
+      <linearGradient id={`${id}-wash`} x1="28%" y1="0%" x2="72%" y2="100%">
+        <stop offset="0%" stopColor={s[0]} />
+        <stop offset="22%" stopColor={s[1]} />
+        <stop offset="48%" stopColor={s[2]} />
+        <stop offset="72%" stopColor={s[3]} />
+        <stop offset="88%" stopColor={s[4]} />
+        <stop offset="100%" stopColor={s[5]} />
+      </linearGradient>
+      <radialGradient id={`${id}-light`} cx="32%" cy="22%" r="58%" fx="28%" fy="18%">
+        <stop offset="0%" stopColor={palette.highlight} stopOpacity="0.42" />
+        <stop offset="55%" stopColor={palette.highlight} stopOpacity="0.08" />
+        <stop offset="100%" stopColor={palette.highlight} stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={`${id}-shade`} cx="68%" cy="78%" r="50%">
+        <stop offset="0%" stopColor="#1a0a08" stopOpacity="0.12" />
+        <stop offset="100%" stopColor="#1a0a08" stopOpacity="0" />
+      </radialGradient>
+    </>
+  )
+}
+
+function MomijiShape({ palette, gid }) {
+  return (
+    <>
+      <WatercolorFill id={gid} palette={palette} />
       <path
-        fill={`url(#${gid})`}
-        d="M50 4
-           C46 14 38 16 32 22
-           C38 20 42 26 41 32
-           C36 28 30 30 24 36
-           C30 34 34 40 33 46
-           C28 42 22 44 18 50
-           C24 48 30 52 34 58
-           C30 54 26 58 24 64
-           C30 60 38 60 44 66
-           C42 60 44 54 50 50
-           C56 54 58 60 56 66
-           C62 60 70 60 76 64
-           C74 58 70 54 66 58
-           C70 52 76 48 82 50
-           C78 44 72 42 67 46
-           C66 40 70 34 76 36
-           C70 30 64 28 59 32
-           C58 26 62 20 68 22
-           C62 16 54 14 50 4 Z"
+        fill={`url(#${gid}-wash)`}
+        stroke={palette.edge}
+        strokeWidth="0.45"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        d={MOMIJI_OUTLINE}
       />
+      <path fill={`url(#${gid}-light)`} d={MOMIJI_OUTLINE} opacity="0.85" />
+      <path fill={`url(#${gid}-shade)`} d={MOMIJI_OUTLINE} opacity="0.7" />
       <path
         fill="none"
-        stroke={c.dark}
-        strokeWidth="1.4"
+        stroke={palette.edge}
+        strokeWidth="0.55"
+        strokeLinecap="round"
+        opacity="0.75"
+        d={MOMIJI_STEM}
+      />
+      {MOMIJI_VEINS.map((d) => (
+        <path
+          key={d}
+          fill="none"
+          stroke={palette.vein}
+          strokeWidth="0.38"
+          strokeLinecap="round"
+          opacity="0.5"
+          d={d}
+        />
+      ))}
+      <path
+        fill="none"
+        stroke={palette.vein}
+        strokeWidth="0.95"
+        strokeLinecap="round"
+        opacity="0.82"
+        d="M50 10 V82"
+      />
+    </>
+  )
+}
+
+function GinkgoShape({ palette, gid }) {
+  return (
+    <>
+      <WatercolorFill id={gid} palette={palette} />
+      <path
+        fill={`url(#${gid}-wash)`}
+        stroke={palette.edge}
+        strokeWidth="0.42"
+        strokeLinejoin="round"
+        d={GINKGO_OUTLINE}
+      />
+      <path fill={`url(#${gid}-light)`} d={GINKGO_OUTLINE} opacity="0.9" />
+      <path fill={`url(#${gid}-shade)`} d={GINKGO_OUTLINE} opacity="0.65" />
+      <path
+        fill="none"
+        stroke={palette.edge}
+        strokeWidth="0.5"
         strokeLinecap="round"
         opacity="0.8"
-        d="M50 18 V66"
+        d={GINKGO_STEM}
       />
-      <path
-        fill="none"
-        stroke={c.dark}
-        strokeWidth="0.75"
-        strokeLinecap="round"
-        opacity="0.5"
-        d="M50 24 L42 30 M50 26 L58 31 M50 34 L38 38 M50 36 L62 40 M50 44 L40 48 M50 46 L60 50"
-      />
+      {GINKGO_VEINS.map((d) => (
+        <path
+          key={d}
+          fill="none"
+          stroke={palette.vein}
+          strokeWidth="0.36"
+          strokeLinecap="round"
+          opacity="0.52"
+          d={d}
+        />
+      ))}
     </>
   )
 }
 
-/** Ichō (ginkgo) — fan leaf with central cleft at the top. */
-function GinkgoShape({ tone, gid }) {
-  const c = TONES[tone] || TONES.gold
-  return (
-    <>
-      <defs>
-        <linearGradient id={gid} x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stopColor={c.light} />
-          <stop offset="55%" stopColor={c.mid} />
-          <stop offset="100%" stopColor={c.dark} />
-        </linearGradient>
-      </defs>
-      <path
-        fill={`url(#${gid})`}
-        d="M50 6
-           L46 12
-           C34 18 28 30 28 42
-           C28 52 32 62 38 68
-           C42 72 46 74 50 74
-           C54 74 58 72 62 68
-           C68 62 72 52 72 42
-           C72 30 66 18 54 12
-           L50 6 Z"
-      />
-      <path
-        fill="none"
-        stroke={c.dark}
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity="0.55"
-        d="M50 10 V70"
-      />
-      <path
-        fill="none"
-        stroke={c.dark}
-        strokeWidth="0.7"
-        strokeLinecap="round"
-        opacity="0.4"
-        d="M50 16 C42 24 38 34 38 44 M50 16 C58 24 62 34 62 44"
-      />
-    </>
-  )
-}
+const MOMIJI_TONES = ['crimson', 'vermillion', 'scarlet']
+const GINKGO_TONES = ['gold', 'amber']
 
 export default function AkiLeaf({
   variant = 'momiji',
-  tone = 'crimson',
+  tone,
   className = '',
   style,
   size = 22,
+  rotate = 0,
+  toneSeed = 0,
 }) {
   const uid = useId().replace(/:/g, '')
   const gid = `aki-leaf-${uid}`
+  const toneKey =
+    tone ||
+    (variant === 'ginkgo'
+      ? GINKGO_TONES[Math.abs(toneSeed) % GINKGO_TONES.length]
+      : MOMIJI_TONES[Math.abs(toneSeed) % MOMIJI_TONES.length])
+  const palette = PALETTE[toneKey] || PALETTE.crimson
+  const isGinkgo = variant === 'ginkgo'
+  const width = isGinkgo ? Math.round(size * 1.34) : Math.round(size * 0.92)
+  const height = isGinkgo ? Math.round(size * 0.74) : Math.round(size * 1.04)
+  const viewBox = isGinkgo ? '0 0 100 82' : '0 0 100 100'
   return (
     <svg
-      className={`aki-leaf-svg ${className}`.trim()}
-      viewBox="0 0 100 100"
-      width={size}
-      height={size}
-      style={style}
+      className={`aki-leaf-svg is-${variant} ${className}`.trim()}
+      viewBox={viewBox}
+      shapeRendering="geometricPrecision"
+      width={width}
+      height={height}
+      style={{
+        ...style,
+        transform: rotate ? `rotate(${rotate}deg)` : style?.transform,
+      }}
       aria-hidden="true"
     >
-      {variant === 'ginkgo' ? <GinkgoShape tone={tone} gid={gid} /> : <MomijiShape tone={tone} gid={gid} />}
+      {isGinkgo ? (
+        <GinkgoShape palette={palette} gid={gid} />
+      ) : (
+        <MomijiShape palette={palette} gid={gid} />
+      )}
     </svg>
   )
 }
@@ -139,6 +204,7 @@ export function AkiTsukimiMoon({ className = '', size = 96 }) {
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
+      <span className="aki-moon-corona" />
       <span className="aki-moon-aura is-outer" />
       <span className="aki-moon-aura is-mid" />
       <span className="aki-moon-aura is-inner" />

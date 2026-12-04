@@ -1,6 +1,8 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { AkiTsukimiMoon } from './AkiLeaf'
+import { fujiMomiji, fujiMomijiDay } from './akiPhotos.js'
+import { useAkiPhaseRead } from './useAkiPhase.js'
 import { setAppUnreadBadge } from './appBadge'
 import hanachanArt from './assets/hanachan.svg'
 import { bootstrapConversationRowsSync } from './chat/chatBootstrap.js'
@@ -719,6 +721,7 @@ export default function HanaChat({
   /** Summer décor waits until messages have painted. */
   const [showSummerFx, setShowSummerFx] = useState(false)
   const siteThemeId = useSiteThemeId()
+  const akiPhase = useAkiPhaseRead(siteThemeId === 'aki')
   const showNatsuSeasonFx = open && siteThemeId === 'natsu' && showSummerFx
   const showAkiSeasonFx = open && siteThemeId === 'aki'
   const [threads, setThreads] = useState([])
@@ -2765,8 +2768,14 @@ export default function HanaChat({
       panel.classList.remove('is-keyboard')
       const header = headerRef.current
       if (header) {
+        header.style.removeProperty('position')
         header.style.removeProperty('top')
+        header.style.removeProperty('left')
+        header.style.removeProperty('right')
+        header.style.removeProperty('width')
         header.style.removeProperty('transform')
+        header.style.removeProperty('transition')
+        header.style.removeProperty('z-index')
       }
       const root = panel.closest('.hana-chat')
       if (root) {
@@ -3069,6 +3078,7 @@ export default function HanaChat({
           options.forceKeyboard
           && document.activeElement === inputRef.current
           && !stickerTrayActiveRef.current
+          && stickerDockMode
         ) {
           applyVisualKeyboardPin()
           return
@@ -5454,7 +5464,12 @@ export default function HanaChat({
           <div className="hana-chat-aki-decor" aria-hidden="true">
             {showAkiSeasonFx ? (
               <>
-                <div className="hana-chat-aki-sky" />
+                <div
+                  className="hana-chat-aki-sky"
+                  style={{
+                    '--aki-chat-scenery': `url(${akiPhase === 'day' ? fujiMomijiDay : fujiMomiji})`,
+                  }}
+                />
                 <div className="hana-chat-aki-moon-wrap">
                   <AkiTsukimiMoon size={72} />
                 </div>

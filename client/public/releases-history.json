@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-10-01T02:31:20.166Z",
+  "updatedAt": "2026-12-02T05:21:18.840Z",
   "releases": [
+    {
+      "version": "mx5oh1f3-7qab3n",
+      "notes": "Keep desktop chat header attached and prevent panel shrinking on composer focus",
+      "builtAt": "2026-12-02T05:21:12.468Z",
+      "previousVersion": "mw4r2i1i-oh6h51",
+      "previousHostingVersionId": "cb43a53d3faebdf6",
+      "hostingVersionId": null,
+      "recordedAt": "2026-12-02T05:21:18.337Z"
+    },
     {
       "version": "muox3w98-yah7of",
       "notes": "LINE-style chat: Dexie hana-chat-v2, outbox retry, hana_{guest} conversation ids, merge by clientMessageId, delivery/read cursors, E2E green.",
@@ -351,15 +360,6 @@
       "previousHostingVersionId": "95e9b7ab9b881e05",
       "hostingVersionId": "55e65d3c258f79fb",
       "recordedAt": "2026-09-21T00:45:32.709Z"
-    },
-    {
-      "version": "mu9y2pjr-ibnavt",
-      "notes": "チャット送信整合性修正：ローカルに出た未送信バブルは outbox から復元したときも「送信中」扱いにし、サーバー確認前は未送信状態を維持。再送は pending/failed の両方で動作し、再読込後もメッセージが消えないように修正。",
-      "builtAt": "2026-09-20T15:01:52.462Z",
-      "previousVersion": "mu9xg36g-hu1gnj",
-      "previousHostingVersionId": "a6e8729928d66e1f",
-      "hostingVersionId": "95e9b7ab9b881e05",
-      "recordedAt": "2026-09-20T15:01:52.878Z"
     }
   ]
 }

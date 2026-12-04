@@ -9663,10 +9663,33 @@ html[data-site-theme='aki'] .hana-chat-suggest-chip {
   background: rgba(26, 20, 16, 0.55);
 }
 
-html[data-site-theme='aki'] .hana-chat-composer,
-html[data-site-theme='aki'] .hana-chat-body {
+html[data-site-theme='aki'] .hana-chat-messages,
+html[data-site-theme='aki'] .hana-chat-list {
   position: relative;
   z-index: 2;
+}
+
+html[data-site-theme='aki'] .hana-chat-composer,
+html[data-site-theme='aki'] .hana-chat-body,
+html[data-site-theme='aki'] .hana-chat-bottom-chrome,
+html[data-site-theme='aki'] .hana-chat-composer-context,
+html[data-site-theme='aki'] .hana-chat-suggest,
+html[data-site-theme='aki'] .hana-chat-typing,
+html[data-site-theme='aki'] .hana-chat-sticker-dock {
+  position: relative;
+  z-index: 3;
+}
+
+html[data-site-theme='aki'] .hana-chat-composer textarea,
+html[data-site-theme='aki'] .hana-chat-composer input {
+  border-color: rgba(234, 179, 8, 0.42) !important;
+  background: rgba(12, 8, 10, 0.82) !important;
+  color: var(--hana-cream, #faf5ef) !important;
+}
+
+html[data-site-theme='aki'] .hana-chat-composer textarea::placeholder,
+html[data-site-theme='aki'] .hana-chat-composer input::placeholder {
+  color: rgba(250, 245, 239, 0.52);
 }
 
 html[data-site-theme='aki'] .hana-chat.is-open .hana-chat-header {
@@ -9683,7 +9706,7 @@ html[data-site-theme='aki'] .hana-chat-aki-decor {
   display: block;
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -9692,10 +9715,40 @@ html[data-site-theme='aki'] .hana-chat-aki-sky {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 45% at 85% 0%, rgba(255, 200, 100, 0.32), transparent 58%),
-    radial-gradient(ellipse 55% 40% at 15% 100%, rgba(180, 50, 40, 0.22), transparent 55%),
-    linear-gradient(180deg, rgba(196, 30, 58, 0.12) 0%, transparent 35%, rgba(234, 179, 8, 0.1) 100%);
+    linear-gradient(180deg, rgba(12, 10, 18, 0.68) 0%, rgba(12, 10, 18, 0.5) 45%, rgba(12, 8, 6, 0.75) 100%),
+    radial-gradient(ellipse 80% 50% at 50% 20%, rgba(255, 180, 120, 0.12), transparent 60%),
+    var(--aki-chat-scenery, none) center 22% / cover no-repeat;
   opacity: 1;
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .hana-chat-aki-sky {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.1) 100%),
+    var(--aki-chat-scenery, none) center 24% / cover no-repeat;
+  transform: translateZ(0);
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .hana-chat-aki-moon-wrap {
+  display: none;
+}
+
+html[data-site-theme='aki'][data-aki-phase='day'] .hana-chat-aki-horizon {
+  opacity: 0.65;
+  background:
+    radial-gradient(ellipse 50% 42% at 22% 100%, rgba(180, 60, 40, 0.18), transparent 58%),
+    linear-gradient(180deg, transparent 0%, rgba(40, 28, 20, 0.22) 100%);
+}
+
+html[data-site-theme='aki'][data-aki-phase='night'] .hana-chat-aki-sky {
+  background:
+    linear-gradient(180deg, rgba(4, 6, 18, 0.9) 0%, rgba(10, 8, 14, 0.82) 50%, rgba(12, 6, 4, 0.92) 100%),
+    radial-gradient(ellipse 72% 42% at 72% 6%, rgba(255, 235, 210, 0.08), transparent 58%),
+    var(--aki-chat-scenery, none) center 22% / cover no-repeat;
+}
+
+html[data-site-theme='aki'][data-aki-phase='night'] .hana-chat-aki-moon-wrap {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 36px rgba(255, 215, 175, 0.58));
 }
 
 html[data-site-theme='aki'] .hana-chat-aki-moon-wrap {
@@ -9726,7 +9779,8 @@ html[data-site-theme='aki'] .hana-chat-aki-fall {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  z-index: 9;
+  z-index: 2;
+  pointer-events: none;
 }
 
 html[data-site-theme='aki'] .hana-chat-aki-fall-item {
@@ -9739,7 +9793,30 @@ html[data-site-theme='aki'] .hana-chat-aki-fall-item {
 
 html[data-site-theme='aki'] .hana-chat-aki-fall-item .aki-leaf-svg {
   display: block;
-  filter: drop-shadow(0 2px 4px rgba(60, 15, 5, 0.4));
+  filter: drop-shadow(0 2px 5px rgba(40, 10, 5, 0.48));
+}
+
+html[data-site-theme='aki'] .hana-chat-aki-fall-item.is-drawn .aki-leaf-svg {
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(40, 10, 5, 0.45));
+}
+
+html[data-site-theme='aki'] .hana-chat-aki-fall-item.is-photo.is-momiji .aki-photo-momiji {
+  display: block;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 3px 8px rgba(50, 6, 6, 0.42)) saturate(1.1);
+  opacity: 0.94;
+}
+
+html[data-site-theme='aki'] .hana-chat-aki-fall-item.is-momiji .aki-leaf-svg {
+  filter: drop-shadow(0 3px 7px rgba(60, 8, 8, 0.5)) saturate(1.08);
+}
+
+html[data-site-theme='aki'] .hana-chat-aki-fall-item.is-photo.is-ginkgo .aki-photo-ginkgo {
+  display: block;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 2px 6px rgba(50, 35, 0, 0.36)) saturate(1.06);
+  opacity: 0.93;
 }
 
 @keyframes hana-chat-aki-leaf-fall {

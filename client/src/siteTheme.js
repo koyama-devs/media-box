@@ -1,5 +1,7 @@
 /** Site-wide seasonal themes (Admin-controlled via shared-state). */
 
+import { getAkiPhase } from './akiDayNight.js'
+
 export const SITE_THEME_DEFAULT = 'default'
 
 export const SITE_THEMES = [
@@ -44,6 +46,11 @@ export function applySiteTheme(themeId) {
   if (typeof document === 'undefined') return SITE_THEME_DEFAULT
   const theme = getSiteTheme(themeId)
   document.documentElement.dataset.siteTheme = theme.id
+  if (theme.id === 'aki') {
+    document.documentElement.dataset.akiPhase = getAkiPhase()
+  } else {
+    delete document.documentElement.dataset.akiPhase
+  }
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.setAttribute('content', theme.themeColor)
   return theme.id
